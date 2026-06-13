@@ -1,5 +1,5 @@
 import React from "react";
-import { Container, Button } from "react-bootstrap";
+// import { Container, Button } from "react-bootstrap";
 import MyButton from "./MyButton";
 
 class HeroComponent extends React.Component {
@@ -32,13 +32,13 @@ class HeroComponent extends React.Component {
 
     return (
       <div style={heroStyle} className="d-flex align-items-center">
-        <Container>
+        <div className="container">
           <div style={contentStyle} className="text-start text-white">
             <h1 className="display-3 fw-semibold mb-3">{this.state.name}</h1>
             <p className="fs-3 fw-light mb-5">{this.state.title}</p>
            <MyButton variant="outline-light" buttonName={this.state.buttonText} />
           </div>
-        </Container>
+        </div>
       </div>
     );
   }

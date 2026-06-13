@@ -1,20 +1,29 @@
 
+
 import React from "react";
-import { Button } from "react-bootstrap";
+
 class MyButton extends React.Component {
-    constructor(props) {   
-        super(props);
-       // add title as props to use this component on another place with different title
-    }
+  constructor(props) {   
+    super(props);
+    // Props are automatically initialized via super(props)
+  }
+
+  static defaultProps = {
+    variant: "outline-light",
+    buttonName: "Click Me"
+  };
+
   render() {
+    // Destructuring props for cleaner, more readable code
+    const { variant, buttonName } = this.props;
+
     return (
-       <Button
-              variant={this.props.variant}
-              className="px-4 py-2 rounded-0 text-uppercase fw-medium"
-              style={{ letterSpacing: "2px" }} 
-            >
-              {this.props.buttonName}
-            </Button>
+      <button
+        className={`btn btn-${variant} px-4 py-2 rounded-0 text-uppercase fw-medium`}
+        style={{ letterSpacing: "2px" }} 
+      >
+        {buttonName}
+      </button>
     );
   }
 }
