@@ -10,14 +10,20 @@ import AboutMeComponent from './AboutMeComponent';
 import SkillsComponent from './SkillsComponent';
 import PortfolioComponent from './PortfolioComponent';
 import FooterComponent from './FooterComponent';
+import LoginComponent from './LoginComponent';
+import RegisterComponent from './RegisterComponent';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <HeroComponent />
+    {/* <HeroComponent />
     <AboutMeComponent />
     <SkillsComponent />
     <PortfolioComponent />
-    <FooterComponent/>
+    <FooterComponent/> */
+    // <LoginComponent/>
+    <RegisterComponent/>
+    }
+
     {/* <App /> */}
   </React.StrictMode>
 );
