@@ -1,6 +1,6 @@
 import React from "react";
-import SkillBarComponent from "./SkillBarComponent"; 
-import TitleComponent from "./TitleComponent";
+import SkillBarComponent from "./SkillBarComponent";
+import TitleComponent from "../Component/TitleComponent";
 
 class SkillsComponent extends React.Component {
   render() {
@@ -44,7 +44,11 @@ class SkillsComponent extends React.Component {
 
             <div className="col-12 col-md-8">
               {skills.map((skill, index) => (
-                <SkillBarComponent key={index} name={skill.name} width={skill.width} />
+                <SkillBarComponent
+                  key={index}
+                  name={skill.name}
+                  width={skill.width}
+                />
               ))}
             </div>
           </div>

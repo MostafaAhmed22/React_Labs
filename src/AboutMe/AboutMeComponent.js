@@ -1,6 +1,6 @@
 import React from "react";
-import MyButton from "./MyButton";
-import TitleComponent from "./TitleComponent";
+import MyButton from "../Component/MyButton";
+import TitleComponent from "../Component/TitleComponent";
 
 class AboutMeComponent extends React.Component {
   constructor(props) {

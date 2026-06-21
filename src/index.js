@@ -5,23 +5,38 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
-import HeroComponent from './HeroComponent';
-import AboutMeComponent from './AboutMeComponent';
-import SkillsComponent from './SkillsComponent';
-import PortfolioComponent from './PortfolioComponent';
-import FooterComponent from './FooterComponent';
-import LoginComponent from './LoginComponent';
+import HeroComponent from './Portofolio/HeroComponent';
+import AboutMeComponent from './AboutMe/AboutMeComponent';
+import SkillsComponent from './Portofolio/SkillsComponent';
+import PortfolioComponent from './Portofolio/PortfolioComponent';
+import FooterComponent from './Component/FooterComponent';
+import LoginComponent from './Login/LoginComponent';
 import RegisterComponent from './RegisterComponent';
+import { BrowserRouter as RouterBrowser,Routes, Route, Link} from 'react-router-dom';
+import NavBar from './Component/NavBar';
+import NotFound from './Component/NotFound';
+import { Switch } from 'react-router-dom/cjs/react-router-dom.min';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    {/* <HeroComponent />
+    {
+    <RouterBrowser>
+      <NavBar/>
+      <Switch>
+        <Route path="/" component={HeroComponent} exact />
+        <Route path="/portfolio" component={PortfolioComponent}exact />
+        <Route path="/login" component={LoginComponent} exact />
+        <Route path="/register" component={RegisterComponent} exact />
+        <Route path="/*" component={NotFound} />
+      </Switch>
+    </RouterBrowser>
+    /* <HeroComponent />
     <AboutMeComponent />
     <SkillsComponent />
     <PortfolioComponent />
     <FooterComponent/> */
     // <LoginComponent/>
-    <RegisterComponent/>
+   //RegisterComponent/>
     }
 
     {/* <App /> */}
