@@ -18,6 +18,7 @@ import NotFound from './Component/NotFound';
 import AllMovies from './MoviesComponent/AllMovies';
 import MovieDetails from './MoviesComponent/MovieDetails';
 import { Switch } from 'react-router-dom/cjs/react-router-dom.min';
+import ToDoComponent from './ToDo/ToDoComponent';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
@@ -31,6 +32,7 @@ root.render(
         <Route path="/register" component={RegisterComponent} exact />
         <Route path="/movies" component={AllMovies} exact />
         <Route path="/movie/:id" component={MovieDetails} exact />
+        <Route path="/todo" component={ToDoComponent} exact />
         <Route path="/*" component={NotFound} />
       </Switch>
     </RouterBrowser>

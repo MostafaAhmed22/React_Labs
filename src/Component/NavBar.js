@@ -31,6 +31,16 @@ function NavBar() {
               </Link>
             </li>
             <li className="nav-item">
+              <Link className="nav-link" to="/todo">
+                ToDo
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="/movies">
+                Movies
+              </Link>
+            </li>
+            <li className="nav-item">
               <Link className="nav-link" to="/login">
                 Login
               </Link>
