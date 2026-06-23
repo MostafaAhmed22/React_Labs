@@ -15,6 +15,8 @@ import RegisterComponent from './RegisterComponent';
 import { BrowserRouter as RouterBrowser,Routes, Route, Link} from 'react-router-dom';
 import NavBar from './Component/NavBar';
 import NotFound from './Component/NotFound';
+import AllMovies from './MoviesComponent/AllMovies';
+import MovieDetails from './MoviesComponent/MovieDetails';
 import { Switch } from 'react-router-dom/cjs/react-router-dom.min';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -27,6 +29,8 @@ root.render(
         <Route path="/portfolio" component={PortfolioComponent}exact />
         <Route path="/login" component={LoginComponent} exact />
         <Route path="/register" component={RegisterComponent} exact />
+        <Route path="/movies" component={AllMovies} exact />
+        <Route path="/movie/:id" component={MovieDetails} exact />
         <Route path="/*" component={NotFound} />
       </Switch>
     </RouterBrowser>
