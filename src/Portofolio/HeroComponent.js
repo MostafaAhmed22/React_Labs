@@ -1,6 +1,6 @@
 import React from "react";
 // import { Container, Button } from "react-bootstrap";
-import MyButton from "./MyButton";
+import MyButton from "../Component/MyButton";
 
 class HeroComponent extends React.Component {
   constructor(props) {
@@ -16,7 +16,6 @@ class HeroComponent extends React.Component {
   }
 
   render() {
-
     // 2. Define your inline style object
     const heroStyle = {
       // Use template literals to inject the imported image variable
@@ -36,7 +35,10 @@ class HeroComponent extends React.Component {
           <div style={contentStyle} className="text-start text-white">
             <h1 className="display-3 fw-semibold mb-3">{this.state.name}</h1>
             <p className="fs-3 fw-light mb-5">{this.state.title}</p>
-           <MyButton variant="outline-light" buttonName={this.state.buttonText} />
+            <MyButton
+              variant="outline-light"
+              buttonName={this.state.buttonText}
+            />
           </div>
         </div>
       </div>

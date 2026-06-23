@@ -5,7 +5,7 @@ import {
   faFacebook,
   faTwitter,
 } from "@fortawesome/free-brands-svg-icons";
-import MyButton from "./MyButton"; // Reusing your existing component
+import MyButton from "./MyButton";
 
 class FooterComponent extends React.Component {
   render() {
