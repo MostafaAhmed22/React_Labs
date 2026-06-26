@@ -17,12 +17,16 @@ import NavBar from './Component/NavBar';
 import NotFound from './Component/NotFound';
 import AllMovies from './MoviesComponent/AllMovies';
 import MovieDetails from './MoviesComponent/MovieDetails';
+import FavoritesMovies from './MoviesComponent/FavouritesMovies';
 import { Switch } from 'react-router-dom/cjs/react-router-dom.min';
 import ToDoComponent from './ToDo/ToDoComponent';
+import { Provider } from "react-redux";
+import store from "./Redux/store";
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     {
+    <Provider store={store}>
     <RouterBrowser>
       <NavBar/>
       <Switch>
@@ -32,10 +36,12 @@ root.render(
         <Route path="/register" component={RegisterComponent} exact />
         <Route path="/movies" component={AllMovies} exact />
         <Route path="/movie/:id" component={MovieDetails} exact />
+        <Route path="/favouritesMovies" component={FavoritesMovies} exact />
         <Route path="/todo" component={ToDoComponent} exact />
         <Route path="/*" component={NotFound} />
       </Switch>
     </RouterBrowser>
+    </Provider>
     /* <HeroComponent />
     <AboutMeComponent />
     <SkillsComponent />
