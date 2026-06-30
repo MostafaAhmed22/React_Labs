@@ -4,37 +4,53 @@ import axios from "axios";
 import { useSelector, useDispatch } from "react-redux"; 
 import { toggleFavorite } from "../Redux/Actions/toggleFavorite"; 
 import TitleComponent from "../Component/TitleComponent";
+import { getMoviesList } from "../Redux/Actions/fetchMovies";
+import Spinner from "../Component/spinner";
 
 function AllMovies() {
-  const [movies, setMovies] = useState([]);
-  const [page, setPage] = useState(1);
 
-  const API_KEY = "bbaccb9959811ddcc5714ae379134dbb";
 
-  const dispatch = useDispatch();
-  const favoriteItems = useSelector((state) => state.items);
+    const loader = useSelector((state) => state.loader.loader); // true
+    const dispatch = useDispatch();
+    const list = useSelector((state) => state.movies.list);
+    const movies = list?.results || [];
+    const favoriteItems = useSelector((state) => state.favorites.items);
+    const [page, setPage] = useState(1);
 
-  useEffect(() => {
-    axios
-      .get("https://api.themoviedb.org/3/movie/popular", {
-        params: {
-          api_key: API_KEY,
-          page: page,
-        },
-      })
-      .then((response) => {
-        setMovies(response.data.results);
-      })
-      .catch((error) => {
-        console.error("Error fetching data directly with axios:", error);
-      });
-  }, [page]);
+    useEffect(() => {
+      dispatch(getMoviesList(page));
+    }, [page, dispatch]);
+
+  // const [movies, setMovies] = useState([]);
+  // const [page, setPage] = useState(1);
+
+  // const API_KEY = "bbaccb9959811ddcc5714ae379134dbb";
+
+  // const dispatch = useDispatch();
+  // const favoriteItems = useSelector((state) => state.items);
+
+  // useEffect(() => {
+  //   axios
+  //     .get("https://api.themoviedb.org/3/movie/popular", {
+  //       params: {
+  //         api_key: API_KEY,
+  //         page: page,
+  //       },
+  //     })
+  //     .then((response) => {
+  //       setMovies(response.data.results);
+  //     })
+  //     .catch((error) => {
+  //       console.error("Error fetching data directly with axios:", error);
+  //     });
+ // }, [page]);
 
   return (
     <div className="container py-5">
       <TitleComponent title="All Movies" />
-
-      <div className="row">
+        {
+            loader? <Spinner/> : (
+                <div className="row">
         {movies.map((movie) => {
           // 4. Check if the current movie exists inside the Redux favorites list
           const isFavorited = favoriteItems.some(
@@ -81,7 +97,7 @@ function AllMovies() {
           );
         })}
       </div>
-
+)}
       {/* Pagination */}
       <div className="d-flex justify-content-center align-items-center mt-5">
         <button

@@ -4,7 +4,7 @@ import { removeFromFavorites } from "../Redux/Actions/removeFromFavorites";
 
 function FavoritesMovies() {
   const dispatch = useDispatch();
-  const favoriteMovies = useSelector((state) => state.items);
+  const favoriteMovies = useSelector((state) => state.favorites.items);
 
 
   // add image of movie and title

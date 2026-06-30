@@ -50,7 +50,7 @@ function TodoComponent() {
         className="card shadow rounded-0 bg-white text-dark"
         style={{ width: "650px" }}
       >
-        <div className="bg-primary text-white p-4 text-center">
+        <div className="bg-success text-white p-4 text-center">
           <TitleComponent title="To-Do App!	"/>
           <small className="opacity-75 text-uppercase tracking-widest">
             Add New To-Do
@@ -72,7 +72,7 @@ function TodoComponent() {
               />
               <button
                 type="submit"
-                className="btn btn-primary rounded-0 px-4 text-uppercase fw-semibold"
+                className="btn btn-success rounded-0 px-4 text-uppercase fw-semibold"
               >
                 Add
               </button>
@@ -85,7 +85,7 @@ function TodoComponent() {
           <div>
             {tasks.length === 0 ? (
               <div className="text-center text-muted py-4">
-                <h5 className="font-monospace">Let's get some work done!</h5>
+                <h5 className="font-monospace">add tasks</h5>
               </div>
             ) : (
               tasks.map((task) => (

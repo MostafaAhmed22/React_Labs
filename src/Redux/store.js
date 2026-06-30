@@ -1,10 +1,7 @@
-import { createStore } from "redux";
+import { applyMiddleware, createStore } from "redux";
 
-import favoritesReducer from "./Reducers/favoritesReducer";
-// import removeFromFavorites from "./Reducers/remove_from_favouritesReducer";
-
-// import combinedReducers from "./Reducers/compinedReducers";
-
-const store = createStore(favoritesReducer);
+import combinedReducers from "./Reducers/compinedReducers";
+import { thunk } from "redux-thunk";
+const store = createStore(combinedReducers,applyMiddleware(thunk));
 
 export default store;
